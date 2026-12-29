@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Sacramento", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-canopy: #0f1d16;
+  --color-canopy-soft: #172a20;
+  --color-emerald-velvet: #1d5c46;
+  --color-sage-wall: #5f8d6b;
+  --color-walnut: #5c3b24;
+  --color-walnut-deep: #3a2415;
+  --color-rattan: #e3a84b;
+  --color-rattan-soft: #f2c97d;
+  --color-parchment: #f6f1e7;
+  --color-parchment-deep: #eae0cf;
+}
+
+@layer base {
+  html {
+    background-color: #0f1d16;
+    color: #f6f1e7;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Architectural wood-slat texture inspired by the café's actual walls */
+.wood-slat-bg {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(92, 59, 36, 0.24) 0px,
+    rgba(92, 59, 36, 0.24) 10px,
+    rgba(15, 29, 22, 0.45) 10px,
+    rgba(15, 29, 22, 0.45) 14px
+  );
+}
+
+.wood-slat-light {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(92, 59, 36, 0.055) 0px,
+    rgba(92, 59, 36, 0.055) 12px,
+    transparent 12px,
+    transparent 18px
+  );
+}
+
+/* Woven rattan radial glow inspired by the bamboo pendant lamps */
+.pendant-glow {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(227, 168, 75, 0.22) 0%,
+    rgba(227, 168, 75, 0.07) 38%,
+    transparent 70%
+  );
+}
+
+/* Subtle paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(92, 59, 36, 0.06) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* 3D tilt utility */
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card-inner {
+  transform: translateZ(26px);
+}
+
+/* Live music equalizer animation */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bar 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.animate-eq-2 {
+  animation: eq-bar 0.65s ease-in-out 0.2s infinite;
+  transform-origin: bottom;
+}
+.animate-eq-3 {
+  animation: eq-bar 1.05s ease-in-out 0.4s infinite;
+  transform-origin: bottom;
+}
+.animate-eq-4 {
+  animation: eq-bar 0.75s ease-in-out 0.1s infinite;
+  transform-origin: bottom;
+}
+
+/* Gentle floating drift */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-eq-4,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
